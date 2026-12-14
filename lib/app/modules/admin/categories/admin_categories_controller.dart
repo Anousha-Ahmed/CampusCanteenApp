@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../../routes/app_routes.dart';
 import '../../../data/models/admin_category_model.dart';
 import '../../../data/services/category_service.dart';
 import 'widgets/add_category_dialog.dart';
@@ -73,6 +73,8 @@ class AdminCategoriesController extends GetxController {
       isSaving.value = false;
     }
   }
+  void openCategory(AdminCategoryModel c) =>
+    Get.toNamed(AppRoutes.adminCategoryItems, arguments: c);
 
   @override
   void onClose() {

@@ -20,4 +20,7 @@ abstract class AppRoutes {
   static const addAddress = '/add-address';
   static const trackOrder = '/track-order';
   static const adminHome = '/admin';
+  static const adminCategoryItems = '/admin/category-items';
+  static const adminMenuForm = '/admin/menu-form';
+  static const adminDealForm = '/admin/deal-form';
 }

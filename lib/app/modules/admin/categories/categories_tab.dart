@@ -69,7 +69,10 @@ class CategoriesTab extends GetView<AdminCategoriesController> {
                   crossAxisSpacing: 12,
                   childAspectRatio: 1.45,
                 ),
-                itemBuilder: (_, i) => CategoryTile(category: list[i]),
+                itemBuilder: (_, i) => CategoryTile(
+                  category: list[i],
+                  onTap: () => controller.openCategory(list[i]),
+                ),
               );
             }),
           ),

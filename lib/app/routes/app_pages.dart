@@ -35,6 +35,12 @@ import '../modules/track_order/track_order_binding.dart';
 import '../modules/track_order/track_order_screen.dart';
 import '../modules/admin/admin_binding.dart';
 import '../modules/admin/admin_shell_screen.dart';
+import '../modules/admin/deal_form/deal_form_binding.dart';
+import '../modules/admin/deal_form/deal_form_screen.dart';
+import '../modules/admin/menu_form/menu_form_binding.dart';
+import '../modules/admin/menu_form/menu_form_screen.dart';
+import '../modules/admin/menu_items/admin_category_items_binding.dart';
+import '../modules/admin/menu_items/admin_category_items_screen.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -140,5 +146,20 @@ class AppPages {
         page: () => const AdminShellScreen(),
         binding: AdminBinding(),
         transition: Transition.fadeIn),
+    GetPage(
+        name: AppRoutes.adminCategoryItems,
+        page: () => const AdminCategoryItemsScreen(),
+        binding: AdminCategoryItemsBinding(),
+        transition: Transition.rightToLeft),
+    GetPage(
+        name: AppRoutes.adminMenuForm,
+        page: () => const MenuFormScreen(),
+        binding: MenuFormBinding(),
+        transition: Transition.rightToLeft),
+    GetPage(
+        name: AppRoutes.adminDealForm,
+        page: () => const DealFormScreen(),
+        binding: DealFormBinding(),
+        transition: Transition.rightToLeft),
   ];
 }
