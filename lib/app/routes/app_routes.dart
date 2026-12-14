@@ -19,4 +19,5 @@ abstract class AppRoutes {
   static const addresses = '/addresses';
   static const addAddress = '/add-address';
   static const trackOrder = '/track-order';
+  static const adminHome = '/admin';
 }

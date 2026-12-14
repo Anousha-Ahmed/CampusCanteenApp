@@ -33,6 +33,8 @@ import '../modules/address/address_binding.dart';
 import '../modules/address/address_screen.dart';
 import '../modules/track_order/track_order_binding.dart';
 import '../modules/track_order/track_order_screen.dart';
+import '../modules/admin/admin_binding.dart';
+import '../modules/admin/admin_shell_screen.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -94,20 +96,20 @@ class AppPages {
         page: () => const PaymentSuccessScreen(),
         transition: Transition.fadeIn),
     GetPage(
-    name: AppRoutes.profile,
-    page: () => const ProfileScreen(),
-    binding: ProfileBinding(),
-    transition: Transition.fadeIn),
+        name: AppRoutes.profile,
+        page: () => const ProfileScreen(),
+        binding: ProfileBinding(),
+        transition: Transition.fadeIn),
     GetPage(
         name: AppRoutes.editProfile,
         page: () => const EditProfileScreen(),
         binding: EditProfileBinding(),
         transition: Transition.rightToLeft),
     GetPage(
-      name: AppRoutes.settings,
-      page: () => const SettingsScreen(),
-      binding: SettingsBinding(),
-      transition: Transition.rightToLeft),
+        name: AppRoutes.settings,
+        page: () => const SettingsScreen(),
+        binding: SettingsBinding(),
+        transition: Transition.rightToLeft),
     GetPage(
         name: AppRoutes.settingsPayment,
         page: () => const PaymentMethodsScreen(settingsMode: true),
@@ -119,19 +121,24 @@ class AppPages {
         binding: ChangePasswordBinding(),
         transition: Transition.rightToLeft),
     GetPage(
-      name: AppRoutes.addresses,
-      page: () => const AddressScreen(),
-      binding: AddressBinding(),
-      transition: Transition.rightToLeft),
-  GetPage(
-      name: AppRoutes.addAddress,
-      page: () => const AddAddressScreen(),
-      binding: AddAddressBinding(),
-      transition: Transition.rightToLeft),
-  GetPage(
-      name: AppRoutes.trackOrder,
-      page: () => const TrackOrderScreen(),
-      binding: TrackOrderBinding(),
-      transition: Transition.rightToLeft),
-    ];
+        name: AppRoutes.addresses,
+        page: () => const AddressScreen(),
+        binding: AddressBinding(),
+        transition: Transition.rightToLeft),
+    GetPage(
+        name: AppRoutes.addAddress,
+        page: () => const AddAddressScreen(),
+        binding: AddAddressBinding(),
+        transition: Transition.rightToLeft),
+    GetPage(
+        name: AppRoutes.trackOrder,
+        page: () => const TrackOrderScreen(),
+        binding: TrackOrderBinding(),
+        transition: Transition.rightToLeft),
+    GetPage(
+        name: AppRoutes.adminHome,
+        page: () => const AdminShellScreen(),
+        binding: AdminBinding(),
+        transition: Transition.fadeIn),
+  ];
 }

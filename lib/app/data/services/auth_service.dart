@@ -97,5 +97,17 @@ class AuthService {
     await u.delete();
   }
 
+  /// users/{uid} mein role == 'admin' ho to true
+  Future<bool> isAdmin() async {
+    final u = _auth.currentUser;
+    if (u == null) return false;
+    try {
+      final doc = await _db.collection('users').doc(u.uid).get();
+      return doc.data()?['role'] == 'admin';
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> signOut() => _auth.signOut();
 }

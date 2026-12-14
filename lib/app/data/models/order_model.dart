@@ -51,9 +51,7 @@ class OrderModel {
 
   int get itemCount => items.fold(0, (sum, e) => sum + e.quantity);
 
-  bool get isOngoing =>
-      status != 'delivered' &&
-      DateTime.now().difference(createdAt).inMinutes < 30;
+  bool get isOngoing => status == 'placed' || status == 'preparing';
 
   String get dateText {
     String t(int n) => n.toString().padLeft(2, '0');

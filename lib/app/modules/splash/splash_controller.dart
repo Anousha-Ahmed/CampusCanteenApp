@@ -9,12 +9,13 @@ class SplashController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    Future.delayed(const Duration(seconds: 3), () {
-      if (_auth.currentUser != null) {
-        Get.offAllNamed(AppRoutes.home);
-      } else {
+    Future.delayed(const Duration(seconds: 3), () async {
+      if (_auth.currentUser == null) {
         Get.offAllNamed(AppRoutes.signIn);
+        return;
       }
+      final admin = await _auth.isAdmin();
+      Get.offAllNamed(admin ? AppRoutes.adminHome : AppRoutes.home);
     });
   }
 }

@@ -21,7 +21,9 @@ class SignInController extends GetxController {
         phone: phoneController.text.trim(),
         password: passwordController.text,
       );
-      Get.offAllNamed(AppRoutes.home);
+      // role admin ho to Admin Dashboard, warna customer Home
+      final admin = await _auth.isAdmin();
+      Get.offAllNamed(admin ? AppRoutes.adminHome : AppRoutes.home);
     } on FirebaseAuthException catch (e) {
       String msg = 'Something went wrong';
       if (e.code == 'user-not-found' ||
