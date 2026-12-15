@@ -68,7 +68,7 @@ class AdminOrderModel {
   String get statusLabel {
     switch (status) {
       case 'preparing':
-        return 'Preparing';
+        return 'Process';
       case 'delivered':
         return 'Delivered';
       case 'cancelled':

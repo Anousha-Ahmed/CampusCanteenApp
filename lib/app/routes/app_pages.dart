@@ -41,6 +41,8 @@ import '../modules/admin/menu_form/menu_form_binding.dart';
 import '../modules/admin/menu_form/menu_form_screen.dart';
 import '../modules/admin/menu_items/admin_category_items_binding.dart';
 import '../modules/admin/menu_items/admin_category_items_screen.dart';
+import '../modules/admin/order_details/order_details_binding.dart';
+import '../modules/admin/order_details/order_details_screen.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -160,6 +162,11 @@ class AppPages {
         name: AppRoutes.adminDealForm,
         page: () => const DealFormScreen(),
         binding: DealFormBinding(),
+        transition: Transition.rightToLeft),
+    GetPage(
+        name: AppRoutes.adminOrderDetails,
+        page: () => const AdminOrderDetailsScreen(),
+        binding: AdminOrderDetailsBinding(),
         transition: Transition.rightToLeft),
   ];
 }

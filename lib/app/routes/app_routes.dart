@@ -23,4 +23,5 @@ abstract class AppRoutes {
   static const adminCategoryItems = '/admin/category-items';
   static const adminMenuForm = '/admin/menu-form';
   static const adminDealForm = '/admin/deal-form';
+  static const adminOrderDetails = '/admin/order-details';
 }

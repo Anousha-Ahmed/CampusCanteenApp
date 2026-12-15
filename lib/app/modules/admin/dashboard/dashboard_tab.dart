@@ -23,6 +23,7 @@ class DashboardTab extends GetView<AdminOrdersController> {
           Obx(() => AdminHeader(
                 name: shell.user.value?.fullName ?? 'Admin',
                 photoBase64: shell.user.value?.photoBase64 ?? '',
+                onMenuTap: shell.openDrawer,
               )),
           const SizedBox(height: 16),
           Obx(() => Row(

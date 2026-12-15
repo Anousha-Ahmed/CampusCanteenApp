@@ -7,6 +7,7 @@ import 'categories/categories_tab.dart';
 import 'dashboard/dashboard_tab.dart';
 import 'orders/orders_tab.dart';
 import 'profile/admin_profile_tab.dart';
+import 'widgets/admin_drawer.dart';
 
 class AdminShellScreen extends GetView<AdminShellController> {
   const AdminShellScreen({super.key});
@@ -14,6 +15,8 @@ class AdminShellScreen extends GetView<AdminShellController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: controller.scaffoldKey,
+      drawer: const AdminDrawer(),
       body: SafeArea(
         child: Obx(() => IndexedStack(
               index: controller.index.value,

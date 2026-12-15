@@ -6,12 +6,14 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../core/constants/app_colors.dart';
 
-/// Dotted border wala "Select Files" box. Photo chun li ho to wahi dikhata hai.
+/// Dotted border wala "Select Files / Upload Photo" box.
+/// Photo chun li ho to wahi dikhata hai.
 class PhotoPickerBox extends StatelessWidget {
   final Uint8List? bytes;
   final String photoBase64;
   final VoidCallback onTap;
   final double height;
+  final String label;
 
   const PhotoPickerBox({
     super.key,
@@ -19,6 +21,7 @@ class PhotoPickerBox extends StatelessWidget {
     this.photoBase64 = '',
     required this.onTap,
     this.height = 130,
+    this.label = 'Select Files',
   });
 
   @override
@@ -54,7 +57,7 @@ class PhotoPickerBox extends StatelessWidget {
                     const Icon(Icons.image_outlined,
                         size: 24, color: AppColors.textGrey),
                     const SizedBox(height: 4),
-                    Text('Select Files',
+                    Text(label,
                         style: GoogleFonts.poppins(
                             fontSize: 10, color: AppColors.textGrey)),
                   ],

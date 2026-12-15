@@ -7,12 +7,26 @@ import '../../../../widgets/profile_avatar.dart';
 class AdminHeader extends StatelessWidget {
   final String name;
   final String photoBase64;
-  const AdminHeader({super.key, required this.name, this.photoBase64 = ''});
+  final VoidCallback? onMenuTap;
+
+  const AdminHeader({
+    super.key,
+    required this.name,
+    this.photoBase64 = '',
+    this.onMenuTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
+        GestureDetector(
+          onTap: onMenuTap,
+          child: const Padding(
+            padding: EdgeInsets.only(right: 8),
+            child: Icon(Icons.menu, size: 22, color: AppColors.primary),
+          ),
+        ),
         ProfileAvatar(photoBase64: photoBase64, size: 40),
         const SizedBox(width: 10),
         Expanded(

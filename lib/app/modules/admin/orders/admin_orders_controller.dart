@@ -5,19 +5,38 @@ import 'package:get/get.dart';
 
 import '../../../data/models/admin_order_model.dart';
 import '../../../data/services/admin_order_service.dart';
-import 'widgets/order_details_sheet.dart';
+import '../../../routes/app_routes.dart';
 
 class AdminOrdersController extends GetxController {
   final _service = AdminOrderService();
 
   final orders = <AdminOrderModel>[].obs;
   final isLoading = true.obs;
+  final period = 1.obs; // 0 = Day, 1 = Week, 2 = Month
   StreamSubscription? _sub;
 
   List<AdminOrderModel> get newOrders =>
       orders.where((o) => o.isNew).toList();
   int get totalReceived => orders.length;
   int get totalCompleted => orders.where((o) => o.isDelivered).length;
+
+  /// Orders tab: selected Day / Week / Month ke orders
+  List<AdminOrderModel> get periodOrders {
+    final now = DateTime.now();
+    return orders.where((o) {
+      final d = o.createdAt;
+      switch (period.value) {
+        case 0:
+          return d.year == now.year && d.month == now.month && d.day == now.day;
+        case 1:
+          return now.difference(d).inDays < 7;
+        default:
+          return d.year == now.year && d.month == now.month;
+      }
+    }).toList();
+  }
+
+  void setPeriod(int i) => period.value = i;
 
   @override
   void onInit() {
@@ -60,32 +79,8 @@ class AdminOrdersController extends GetxController {
     ));
   }
 
-  void openDetails(AdminOrderModel o) {
-    Get.bottomSheet(
-      OrderDetailsSheet(
-        order: o,
-        onAccept: o.isNew
-            ? () {
-                Get.back();
-                setStatus(o, 'preparing');
-              }
-            : null,
-        onDeliver: o.isPreparing
-            ? () {
-                Get.back();
-                setStatus(o, 'delivered');
-              }
-            : null,
-        onCancel: (o.isNew || o.isPreparing)
-            ? () {
-                Get.back();
-                confirmCancel(o);
-              }
-            : null,
-      ),
-      isScrollControlled: true,
-    );
-  }
+  void openDetails(AdminOrderModel o) =>
+      Get.toNamed(AppRoutes.adminOrderDetails, arguments: o.id);
 
   @override
   void onClose() {

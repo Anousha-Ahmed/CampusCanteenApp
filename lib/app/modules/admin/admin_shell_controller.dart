@@ -10,6 +10,8 @@ class AdminShellController extends GetxController {
 
   final index = 0.obs;
   final user = Rxn<UserModel>();
+  final scaffoldKey = GlobalKey<ScaffoldState>();
+  void openDrawer() => scaffoldKey.currentState?.openDrawer();
 
   @override
   void onInit() {
